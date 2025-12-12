@@ -1,0 +1,199 @@
+/* ===== Base & fonts ===== */
+:root{
+    --bg-1: #070710;
+    --bg-2: #0f1633;
+    --neon-1: #3af0ff;
+    --neon-2: #9b6bff;
+    --glass: rgba(255,255,255,0.04);
+    --accent: linear-gradient(135deg,var(--neon-2),var(--neon-1));
+    --muted: rgba(255,255,255,0.75);
+  }
+  
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(59,240,255,0.08), transparent 6%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(155,107,255,0.06), transparent 8%),
+                linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    color:#eaf6ff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+  }
+  
+  /* Page container */
+  .page{
+    width:100%;
+    max-width:1100px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  
+  /* Header */
+  .site-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+  }
+  .brand{
+    font-size:1.6rem;
+    letter-spacing:1px;
+    background:var(--accent);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin:0;
+  }
+  .controls{display:flex;align-items:center;gap:10px}
+  
+  /* Toggle switch (scientific) */
+  .switch{
+    position:relative; display:inline-block; width:46px; height:26px;
+  }
+  .switch input{display:none}
+  .slider{
+    position:absolute; inset:0; border-radius:999px; background:linear-gradient(90deg,#15183a,#2b2550);
+    box-shadow:0 4px 12px rgba(0,0,0,0.6), inset 0 -2px 6px rgba(0,0,0,0.3);
+  }
+  .slider::after{
+    content:""; position:absolute; left:4px; top:4px; width:18px; height:18px; border-radius:50%;
+    background:linear-gradient(#fff,#dcdcdc); transition:transform .22s cubic-bezier(.2,.9,.3,1);
+    box-shadow:0 6px 10px rgba(59,240,255,0.08);
+  }
+  .switch input:checked + .slider{background:linear-gradient(90deg,#2b2550,#4a0ff0)}
+  .switch input:checked + .slider::after{transform:translateX(20px)}
+  
+  /* Icon buttons */
+  .icon-btn{
+    border:0; background:transparent; color:var(--muted); font-size:1.05rem; padding:6px 8px;
+    border-radius:8px; cursor:pointer;
+  }
+  .icon-btn:hover{color:#fff; transform:translateY(-2px); transition:all .12s}
+  
+  /* Main layout */
+  .calculator-shell{
+    display:grid;
+    grid-template-columns: 1fr 340px;
+    gap:18px;
+    align-items:start;
+  }
+  
+  /* Calculator panel */
+  .calc-panel{
+    padding:18px;
+    border-radius:14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 8px 40px rgba(10,12,30,0.6), 0 2px 0 rgba(255,255,255,0.02) inset;
+    min-width:300px;
+  }
+  .glass{backdrop-filter: blur(6px) saturate(120%)}
+  
+  /* Display */
+  .display-area{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  .display{
+    width:100%;
+    height:66px;
+    border-radius:10px;
+    padding:12px 18px;
+    font-size:1.6rem;
+    text-align:right;
+    border:1px solid rgba(255,255,255,0.05);
+    background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(255,255,255,0.02));
+    color:#eaf6ff;
+    outline:none;
+    box-shadow: 0 6px 18px rgba(59,240,255,0.03) inset;
+  }
+  
+  /* History preview (small) */
+  .history-preview{
+    min-height:18px;
+    color: rgba(234,246,255,0.6);
+    font-size:0.9rem;
+    opacity:0.85;
+    padding-left:8px;
+  }
+  
+  /* Key grid */
+  .key-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .btn{
+    padding:14px 10px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.04);
+    color:var(--muted);
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    transition: transform .08s ease, box-shadow .12s ease, background .12s;
+    user-select:none;
+  }
+  .btn:hover{transform:translateY(-4px); box-shadow:0 18px 30px rgba(58,120,220,0.06)}
+  .num{background:linear-gradient(180deg, rgba(10,10,12,0.4), rgba(255,255,255,0.01))}
+  .op{background:linear-gradient(180deg,#1a133a, #120a28); color: #fff; border:1px solid rgba(138,87,255,0.18)}
+  .equal{grid-row:5 / span 2; background:linear-gradient(180deg,#18e0ff,#6b8bff); color:#08122a; font-weight:700}
+  .zero{grid-column:1 / span 2}
+  .ctrl{background:linear-gradient(180deg,#0f1530,#0c0f22); color:#cfefff}
+  .func{background:linear-gradient(180deg,#22143e,#0f1633); color:#cfefff}
+  
+  /* Sci panel wrapper that expands */
+  .sci-panel{
+    grid-column: 1 / -1;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-top:6px;
+    transition: all .25s ease;
+  }
+  
+  /* History panel (aside) */
+  .history-panel{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px;
+    padding:12px;
+    min-height:300px;
+    max-height:540px;
+    overflow:auto;
+    box-shadow:0 12px 30px rgba(12,14,30,0.55);
+  }
+  .history-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .history-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  .history-item{
+    display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);
+    font-size:0.95rem;
+  }
+  .history-item .exp{opacity:0.85}
+  .history-item .res{font-weight:700;color:#d6f7ff}
+  
+  /* Footer */
+  .site-footer{text-align:center;color:rgba(234,246,255,0.6);font-size:0.9rem}
+  
+  /* Responsive */
+  @media (max-width:980px){
+    .calculator-shell{grid-template-columns:1fr;align-items:stretch}
+    .history-panel{order:2}
+  }
+  
+  @media (max-width:560px){
+    body{padding:14px}
+    .display{height:54px;font-size:1.3rem}
+    .btn{padding:12px;font-size:0.95rem}
+    .brand{font-size:1.3rem}
+  }
+  
+  /* Light theme modifier */
+  .light-theme{
+    --bg-1:#f5f7ff; --bg-2:#e9edff;
+    color:#0b1220;
+  }
+  .light-theme .calc-panel{background:linear-gradient(180deg, rgba(2,6,23,0.02), rgba(2,6,23,0.01))}
+  .light-theme .display{background:linear-gradient(180deg,#ffffff,#fbfbff); color:#071028}
+  .light-theme .btn{color:#071028}
+  
